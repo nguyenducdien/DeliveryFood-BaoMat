@@ -1,0 +1,384 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo An toàn và Bảo mật Ứng dụng Di động - DeliveryFood</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.0cm 2.5cm 3.0cm;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+    line-height: 1.5;
+    color: #111827;
+  }
+  .cover {
+    text-align: center;
+    padding-top: 20px;
+    page-break-after: always;
+  }
+  .cover-org {
+    font-size: 14pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-dept {
+    font-size: 13pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+  }
+  .cover-title {
+    font-size: 20pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    margin: 20px 0 12px 0;
+  }
+  .cover-subtitle {
+    font-size: 15pt;
+    font-weight: bold;
+    margin-bottom: 50px;
+  }
+  .cover-meta {
+    text-align: left;
+    margin: 40px auto;
+    width: 85%;
+    font-size: 13pt;
+    line-height: 1.8;
+  }
+  .cover-footer {
+    margin-top: 100px;
+    font-weight: bold;
+    font-size: 13pt;
+  }
+  h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    border-bottom: 1.5pt solid #1e3a8a;
+    padding-bottom: 4px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #1e40af;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #111827;
+    margin-top: 12px;
+    margin-bottom: 6px;
+  }
+  p {
+    margin: 6px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 6px 0 10px 24px;
+  }
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 11.5pt;
+  }
+  th, td {
+    border: 1px solid #374151;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    font-weight: bold;
+    text-align: center;
+  }
+  .center {
+    text-align: center;
+  }
+  .code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 10.5pt;
+    background-color: #f3f4f6;
+    padding: 1px 4px;
+    border: 1px solid #e5e7eb;
+  }
+  .code-block {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 10pt;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    margin: 8px 0;
+    white-space: pre-wrap;
+    line-height: 1.35;
+  }
+  .note-box {
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<!-- TRANG BÌA -->
+<div class="cover">
+  <div class="cover-org">HỌC VIỆN KỸ THUẬT MẬT MÃ</div>
+  <div class="cover-dept">KHOA CÔNG NGHỆ THÔNG TIN / AN TOÀN THÔNG TIN</div>
+
+  <div style="margin-top: 50px; font-size: 14pt; font-weight: bold;">BÁO CÁO ĐỒ ÁN HỌC PHẦN</div>
+  <div class="cover-title">AN TOÀN VÀ BẢO MẬT TRONG PHÁT TRIỂN<br>ỨNG DỤNG DI ĐỘNG</div>
+  <div class="cover-subtitle">Đề tài: Thiết kế và Triển khai Giải pháp Bảo mật Toàn diện<br>cho Hệ thống Đặt và Giao Đồ ăn Trực tuyến DeliveryFood</div>
+
+  <div class="cover-meta">
+    <b>Giảng viên hướng dẫn:</b> ThS. Thái Thị Thanh Vân<br>
+    <b>Phạm vi hệ thống:</b><br>
+    &nbsp;&nbsp;&nbsp;• Ứng dụng Khách hàng (Android / React Native): <span class="code">frontend</span><br>
+    &nbsp;&nbsp;&nbsp;• Ứng dụng Quản trị &amp; Tài xế Shipper (Android / React Native): <span class="code">fontend_admin</span><br>
+    &nbsp;&nbsp;&nbsp;• Máy chủ API &amp; Cơ sở dữ liệu (Node.js / Express / MongoDB): <span class="code">BE/DeliveryFood-BE</span><br>
+    <b>Chuẩn tham chiếu:</b> Giáo trình Chương 3 (Mục 3.1 &amp; Mục 3.2 - KMA), OWASP Mobile Top 10 (2024), OWASP API Security Top 10 (2023)
+  </div>
+
+  <div class="cover-footer">HÀ NỘI - NĂM 2026</div>
+</div>
+
+<!-- CHƯƠNG 1 -->
+<h1>CHƯƠNG 1: TỔNG QUAN KIẾN TRÚC &amp; PHÂN LOẠI DỮ LIỆU</h1>
+
+<h2>1.1. Kiến trúc tổng thể hệ thống DeliveryFood</h2>
+<p>Hệ thống đặt và giao đồ ăn trực tuyến <b>DeliveryFood</b> được xây dựng theo kiến trúc Client–Server gồm 3 thành phần chính:</p>
+<ul>
+  <li><b>Ứng dụng Khách hàng (<span class="code">frontend</span>):</b> Phát triển bằng React Native (Expo), cho phép người dùng đăng ký/đăng nhập, duyệt thực đơn, quản lý giỏ hàng, thanh toán đơn hàng và theo dõi vị trí tài xế theo thời gian thực.</li>
+  <li><b>Ứng dụng Quản trị &amp; Tài xế (<span class="code">fontend_admin</span>):</b> Phát triển bằng React Native (Expo), phân tách 2 luồng giao diện riêng biệt theo vai trò: <b>Admin</b> (duyệt đơn, phân công tài xế, quản lý món ăn, báo cáo doanh thu) và <b>Shipper</b> (nhận đơn, lấy tọa độ GPS từ phần cứng, giao hàng).</li>
+  <li><b>Máy chủ Backend (<span class="code">BE/DeliveryFood-BE</span>):</b> Xây dựng trên nền tảng Node.js, Express 5, MongoDB (Mongoose) và Socket.IO, cung cấp toàn bộ RESTful API và xử lý nghiệp vụ tập trung.</li>
+</ul>
+
+<h2>1.2. Phân loại &amp; Phân hoạch Mã hóa Dữ liệu trong Cơ sở dữ liệu (Mục 3.1 &amp; 3.2 KMA)</h2>
+<p>Tuân thủ nguyên tắc bảo vệ dữ liệu khi lưu trữ (<i>Data at Rest</i>) trong Chương 3 · Mục 3.2, hệ thống <b>không mã hóa đồng loạt mọi trường dữ liệu</b> mà phân chia rõ 4 nhóm chiến lược lưu trữ để vừa đảm bảo an toàn thông tin định danh cá nhân (PII), vừa duy trì khả năng đánh chỉ mục (Index), truy vấn, nối bảng và thống kê doanh thu:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">Collection</th>
+      <th style="width: 24%;">Trường dữ liệu</th>
+      <th style="width: 22%;">Chiến lược Lưu trữ</th>
+      <th style="width: 36%;">Lý do Kỹ thuật (Theo Slide Mục 3.2)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Users</b><br><span class="code">models/User.js</span></td>
+      <td><span class="code">password</span></td>
+      <td><b>Băm một chiều (Bcrypt)</b></td>
+      <td>Tuyệt đối không mã hóa 2 chiều; lưu giá trị băm kèm salt (cost 10) để kiểm chứng khi đăng nhập.</td>
+    </tr>
+    <tr>
+      <td><b>Users</b></td>
+      <td><span class="code">phone</span>, <span class="code">address</span></td>
+      <td><b>Mã hóa AEAD AES-256-GCM</b> (DEK/KEK + AAD)</td>
+      <td>Dữ liệu PII nhạy cảm, không dùng để query tìm kiếm thường xuyên; chống lộ khi bị dump CSDL.</td>
+    </tr>
+    <tr>
+      <td><b>Users</b></td>
+      <td><span class="code">_id</span>, <span class="code">email</span>, <span class="code">role</span>, <span class="code">tokenVersion</span></td>
+      <td><b>Giữ bản rõ (Metadata)</b></td>
+      <td>Phục vụ tra cứu đăng nhập (<span class="code">unique</span>), phân quyền RBAC và thu hồi phiên đăng nhập.</td>
+    </tr>
+    <tr>
+      <td><b>Orders</b><br><span class="code">models/Order.js</span></td>
+      <td><span class="code">shipping_address</span>, <span class="code">note</span></td>
+      <td><b>Mã hóa AEAD AES-256-GCM</b> (DEK/KEK + AAD)</td>
+      <td>Chứa địa chỉ nhà riêng và ghi chú cá nhân; gắn AAD với <span class="code">user_id</span> và <span class="code">order_id</span> để chống tráo đổi bản mã giữa các đơn hàng.</td>
+    </tr>
+    <tr>
+      <td><b>Orders</b></td>
+      <td><span class="code">_id</span>, <span class="code">user_id</span>, <span class="code">shipper_id</span>, <span class="code">status</span>, <span class="code">total_amount</span></td>
+      <td><b>Giữ bản rõ (Metadata)</b></td>
+      <td>Phục vụ kiểm tra quyền sở hữu (BOLA), lọc trạng thái đơn và cộng dồn báo cáo doanh thu (<span class="code">RevenueReport</span>).</td>
+    </tr>
+    <tr>
+      <td><b>Products</b><br><span class="code">models/Product.js</span></td>
+      <td><span class="code">name</span>, <span class="code">price</span>, <span class="code">discount_percent</span></td>
+      <td><b>Không mã hóa (Công khai)</b></td>
+      <td>Dữ liệu thực đơn công khai phục vụ tìm kiếm toàn văn, sắp xếp và tính giá phía server.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- CHƯƠNG 2 -->
+<div class="page-break"></div>
+<h1>CHƯƠNG 2: CÁC CƠ CHẾ BẢO MẬT ĐÃ TRIỂN KHAI ĐỒNG BỘ</h1>
+<p>Toàn bộ các giải pháp bảo mật dưới đây đều được thiết kế và cài đặt đồng bộ trên cả <b>Backend</b> và <b>2 ứng dụng Frontend</b> (<span class="code">frontend</span> &amp; <span class="code">fontend_admin</span>).</p>
+
+<h2>2.1. Xác thực JWT Kép, Silent Refresh và Thu hồi Token (<span class="code">tokenVersion</span>)</h2>
+<ul>
+  <li><b>Cơ chế Token kép:</b> Giảm thời gian sống của <span class="code">access_token</span> xuống <b>15 phút</b> (hạn chế rủi ro khi lộ token) và sử dụng <span class="code">refresh_token</span> thời hạn <b>30 ngày</b> qua endpoint độc lập <span class="code">POST /auth/refresh</span>.</li>
+  <li><b>Silent Token Refresh:</b> Cả 2 ứng dụng di động tích hợp hàm <span class="code">authFetch</span> tự động phát hiện mã lỗi <span class="code">401 Unauthorized</span>, gọi ngầm API làm mới token và thực thi lại request mà không làm gián đoạn trải nghiệm người dùng.</li>
+  <li><b>Thu hồi Token khi Đăng xuất:</b> Bổ sung trường <span class="code">tokenVersion</span> trong <span class="code">User.js</span> và payload JWT. Khi người dùng gọi <span class="code">/auth/logout</span>, Backend tăng <span class="code">tokenVersion</span> lên 1, khiến mọi <span class="code">refresh_token</span> cũ bị đánh cắp trước đó lập tức bị từ chối.</li>
+</ul>
+
+<h2>2.2. Lưu trữ An toàn Phần cứng (Hardware Keystore / Keychain)</h2>
+<ul>
+  <li><b>Loại bỏ lưu trữ Plain-text:</b> Thay thế hoàn toàn việc lưu <span class="code">access_token</span>, <span class="code">refresh_token</span> và thông tin cá nhân <span class="code">userInfo</span> (SĐT, địa chỉ, email) trên <span class="code">AsyncStorage</span> bằng thư viện <span class="code">react-native-keychain</span>.</li>
+  <li><b>Mã hóa cấp phần cứng:</b> Cấu hình <span class="code">SECURITY_LEVEL.SECURE_HARDWARE</span> và <span class="code">ACCESSIBLE.WHEN_UNLOCKED_THIS_DEVICE_ONLY</span> để lưu khóa trong vùng bảo mật phần cứng Android Keystore (TEE/StrongBox) hoặc iOS Keychain (AES-256).</li>
+  <li><b>Đồng bộ cả 2 App:</b> Triển khai tại <span class="code">frontend/utils/secureStorage.js</span> (dịch vụ <span class="code">com.deliveryfood.auth</span>, <span class="code">com.deliveryfood.user_pii</span>) và <span class="code">fontend_admin/utils/secureStorage.js</span>.</li>
+</ul>
+
+<h2>2.3. Mã hóa Dữ liệu CSDL theo Phong bì (AEAD AES-256-GCM + DEK/KEK + AAD)</h2>
+<p>Triển khai đúng mô hình <i>Envelope Encryption</i> tại <span class="code">BE/DeliveryFood-BE/utils/cryptoEnvelope.js</span>:</p>
+<ul>
+  <li><b>DEK (Data Encryption Key):</b> Sinh ngẫu nhiên khóa AES 256-bit cho từng bản ghi đơn hàng hoặc người dùng để mã hóa trường PII bằng thuật toán <b>AEAD <span class="code">aes-256-gcm</span></b> với <b>Nonce/IV 12 byte</b> duy nhất và <b>Auth Tag 16 byte</b>.</li>
+  <li><b>KEK (Key Encryption Key):</b> Khóa chủ đọc từ biến môi trường <span class="code">KMS_KEK_V1</span> (tách biệt hoàn toàn khỏi CSDL) dùng để bọc (<span class="code">wrap</span>) DEK thành <span class="code">wrapped_dek</span>.</li>
+  <li><b>Ràng buộc ngữ cảnh (AAD):</b> Dữ liệu liên kết xác thực được dựng từ định danh thực thể đã xác minh:
+    <div class="code-block">Order AAD: "DeliveryFood/backend/v1/order/&lt;userId&gt;/&lt;orderId&gt;"
+User AAD:  "DeliveryFood/backend/v1/user/&lt;userId&gt;"</div>
+    Nếu kẻ tấn công sao chép nguyên khối bản mã từ đơn hàng A dán sang đơn hàng B trong MongoDB, bộ giải mã sẽ phát hiện sai AAD/Tag và từ chối ngay lập tức.
+  </li>
+  <li><b>Lưu trữ trong MongoDB:</b> Các trường văn bản nhạy cảm (<span class="code">shipping_address</span>, <span class="code">note</span>, <span class="code">phone</span>, <span class="code">address</span>) chỉ lưu chuỗi đánh dấu <span class="code">[ENCRYPTED_AEAD_V1]</span>; dữ liệu mã hóa được lưu trong sub-document <span class="code">pii_envelope</span> (<span class="code">crypto_version</span>, <span class="code">kek_ref</span>, <span class="code">wrapped_dek</span>, <span class="code">nonce</span>, <span class="code">ciphertext_with_tag</span>).</li>
+</ul>
+
+<h2>2.4. Phân quyền Truy cập (RBAC) &amp; Chống Lỗ hổng BOLA / IDOR (OWASP API #1)</h2>
+<ul>
+  <li><b>Middleware kiểm soát sở hữu đối tượng:</b> Xây dựng <span class="code">verifyOrderOwnership</span> và <span class="code">verifyUserOwnership</span> tại <span class="code">controllers/middlewareController.js</span>.</li>
+  <li><b>Quy tắc kiểm tra:</b> Chỉ cho phép truy cập đơn hàng khi thỏa mãn:
+    <div class="code-block">(req.user.role === "admin") || (order.user_id === req.user._id) || (order.shipper_id === req.user._id)</div>
+    Mọi hành vi đổi <span class="code">orderId</span> để xem trộm PII của người khác đều bị chặn ngay với mã lỗi <b><span class="code">403 Forbidden</span></b>.
+  </li>
+  <li><b>Đồng bộ 2 App FE:</b> Sửa <span class="code">fontend_admin/screens/shipper/ShipperMapScreen.js</span> gửi kèm header <span class="code">Authorization</span> khi gọi <span class="code">/order/track/:id</span> và xử lý cảnh báo <span class="code">403</span> trên <span class="code">frontend/screens/OrderTrackingScreen.js</span>.</li>
+</ul>
+
+<h2>2.5. Idempotency Key (UUIDv4) &amp; Server-side Price Integrity</h2>
+<ul>
+  <li><b>Chống Race Condition / Double Spending:</b> Ở <span class="code">frontend/screens/CheckOutScreen.js</span>, app tự sinh mã UUIDv4 gắn vào header <span class="code">X-Idempotency-Key</span> khi bấm đặt hàng. Tại Backend (<span class="code">orderController.js</span>), hệ thống lưu trạng thái giao dịch vào <span class="code">idempotencyStore</span> (TTL 5 phút): trả về <span class="code">409 Conflict</span> nếu request đang xử lý song song và trả về kết quả cũ nếu bị gửi lặp, đảm bảo không bao giờ tạo trùng đơn hàng.</li>
+  <li><b>Toàn vẹn giá phía Server:</b> Backend loại bỏ hoàn toàn <span class="code">req.body.shippingFee</span> từ client; truy vấn lại từng <span class="code">Product</span> từ MongoDB để tính lại đơn giá thực tế và tự tính khoảng cách <b>Haversine</b> giữa tọa độ quán và khách (15.000đ cho 2km đầu + 5.000đ/km tiếp theo).</li>
+</ul>
+
+<h2>2.6. Bảo mật Đặc thù Ứng dụng Giao Đồ Ăn Di động</h2>
+<ul>
+  <li><b>Chống Fake GPS Shipper (Anti-Mock Location):</b> Tại <span class="code">ShipperMapScreen.js</span>, ứng dụng kiểm tra cờ <span class="code">loc.mocked === true</span> từ <span class="code">expo-location</span> ở tất cả các luồng lấy vị trí và khóa gửi tọa độ khi phát hiện giả lập. Trên Backend (<span class="code">updateShipperLocation</span>), hệ thống chặn <span class="code">isMocked === true</span> và phát hiện di chuyển bất thường (vận tốc &gt; 180 km/h).</li>
+  <li><b>Che giấu PII (PII Data Masking):</b> Hàm <span class="code">maskPhoneNumber</span> ẩn 4 số giữa SĐT khách hàng (<span class="code">098****321</span>) trên Backend (khi đơn ở trạng thái <span class="code">assigned</span> hoặc đã <span class="code">deliveried</span>) và trên giao diện <span class="code">ShipperHomeScreen.js</span>.</li>
+  <li><b>Chống chụp &amp; quay lén màn hình (<span class="code">FLAG_SECURE</span>):</b> Tạo hook <span class="code">usePreventScreenCapture</span> trong <span class="code">frontend/utils/screenSecurity.js</span> sử dụng <span class="code">expo-screen-capture</span>, kích hoạt tại màn hình <span class="code">CheckOutScreen.js</span> và <span class="code">OrderTrackingScreen.js</span>.</li>
+</ul>
+
+<h2>2.7. Gia cố Gateway Backend &amp; Cấu hình An toàn Android</h2>
+<ul>
+  <li><b>Gateway Security (<span class="code">BE/DeliveryFood-BE/middlewares/security.js</span>):</b>
+    <ul>
+      <li><span class="code">securityHeaders</span>: Ẩn <span class="code">X-Powered-By</span>, bật <span class="code">X-Content-Type-Options: nosniff</span>, <span class="code">X-Frame-Options: DENY</span>, <span class="code">Strict-Transport-Security</span>.</li>
+      <li><span class="code">sanitizeNoSql</span>: Loại bỏ đệ quy các toán tử NoSQL (<span class="code">$ne</span>, <span class="code">$gt</span>, <span class="code">$where</span>, dấu chấm) trong <span class="code">req.body</span>, <span class="code">req.query</span>, <span class="code">req.params</span>.</li>
+      <li><span class="code">loginRateLimiter</span> &amp; <span class="code">apiRateLimiter</span>: Giới hạn tối đa <b>5 lần đăng nhập / 15 phút / IP</b> (<span class="code">429 Too Many Requests</span>) và 150 requests/phút toàn cục.</li>
+    </ul>
+  </li>
+  <li><b>Cấu hình Android (<span class="code">AndroidManifest.xml</span> &amp; <span class="code">network_security_config.xml</span>):</b> Áp dụng cho cả <span class="code">frontend</span> và <span class="code">fontend_admin</span>: đặt <span class="code">android:allowBackup="false"</span> (chống <span class="code">adb backup</span>), <span class="code">android:usesCleartextTraffic="false"</span> và cấm HTTP văn bản rõ trên Internet.</li>
+  <li><b>Quản lý bí mật:</b> Cấu hình <span class="code">.gitignore</span> loại trừ <span class="code">.env</span> và <span class="code">firebase-service-account.json</span> khỏi kho mã nguồn.</li>
+</ul>
+
+<!-- CHƯƠNG 3 -->
+<div class="page-break"></div>
+<h1>CHƯƠNG 3: TỔNG HỢP HIỆN TRẠNG &amp; ÁNH XẠ MÃ NGUỒN</h1>
+
+<h2>3.1. Bảng các hạng mục đã hoàn thành</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 6%;">STT</th>
+      <th style="width: 30%;">Cơ chế Bảo mật</th>
+      <th style="width: 18%;">Phạm vi</th>
+      <th style="width: 46%;">Tệp Mã nguồn Triển khai</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td>Băm mật khẩu (Bcrypt)</td><td>Backend</td><td><span class="code">BE/DeliveryFood-BE/controllers/authController.js</span></td></tr>
+    <tr><td class="center">2</td><td>JWT kép + Silent Refresh + Thu hồi Token</td><td>BE + 2 app FE</td><td><span class="code">authController.js</span>, <span class="code">User.js</span>, <span class="code">frontend/context/AuthContext.js</span>, <span class="code">fontend_admin/context/AuthContext.js</span></td></tr>
+    <tr><td class="center">3</td><td>Hardware Keystore/Keychain (Token &amp; PII)</td><td>2 app FE</td><td><span class="code">frontend/utils/secureStorage.js</span>, <span class="code">fontend_admin/utils/secureStorage.js</span></td></tr>
+    <tr><td class="center">4</td><td>Mã hóa CSDL AEAD AES-256-GCM (DEK/KEK + AAD)</td><td>Backend &amp; DB</td><td><span class="code">utils/cryptoEnvelope.js</span>, <span class="code">Order.js</span>, <span class="code">User.js</span>, <span class="code">orderController.js</span>, <span class="code">test_crypto_envelope.js</span></td></tr>
+    <tr><td class="center">5</td><td>Phân quyền RBAC đa vai trò</td><td>BE + Admin UI</td><td><span class="code">middlewareController.js</span>, <span class="code">fontend_admin/navigation/AppNavigator.js</span></td></tr>
+    <tr><td class="center">6</td><td>Chống BOLA / IDOR</td><td>BE + 2 app FE</td><td><span class="code">middlewareController.js</span>, <span class="code">routes/order.js</span>, <span class="code">routes/auth.js</span>, <span class="code">ShipperMapScreen.js</span>, <span class="code">OrderTrackingScreen.js</span></td></tr>
+    <tr><td class="center">7</td><td>Idempotency Key (UUIDv4)</td><td>BE + App Khách</td><td><span class="code">orderController.js</span>, <span class="code">CheckOutScreen.js</span>, <span class="code">CartContext.js</span></td></tr>
+    <tr><td class="center">8</td><td>Server-side Price Integrity</td><td>BE + App Khách</td><td><span class="code">orderController.js</span>, <span class="code">CartContext.js</span></td></tr>
+    <tr><td class="center">9</td><td>Chống Fake GPS Shipper</td><td>BE + App Shipper</td><td><span class="code">orderController.js</span>, <span class="code">ShipperMapScreen.js</span></td></tr>
+    <tr><td class="center">10</td><td>Che giấu PII SĐT (098****321)</td><td>BE + App Shipper</td><td><span class="code">orderController.js</span>, <span class="code">ShipperHomeScreen.js</span></td></tr>
+    <tr><td class="center">11</td><td>Chống chụp màn hình (FLAG_SECURE)</td><td>App Khách</td><td><span class="code">frontend/utils/screenSecurity.js</span>, <span class="code">CheckOutScreen.js</span>, <span class="code">OrderTrackingScreen.js</span></td></tr>
+    <tr><td class="center">12</td><td>Rate Limit, NoSQL Sanitize, Security Headers</td><td>Backend</td><td><span class="code">middlewares/security.js</span>, <span class="code">app.js</span>, <span class="code">routes/auth.js</span></td></tr>
+    <tr><td class="center">13</td><td>Chặn ADB Backup &amp; Cleartext HTTP</td><td>2 app Android</td><td><span class="code">AndroidManifest.xml</span>, <span class="code">network_security_config.xml</span> (cả 2 app)</td></tr>
+    <tr><td class="center">14</td><td>Quản lý khóa bí mật (Zero Leaks)</td><td>Backend Repo</td><td><span class="code">BE/DeliveryFood-BE/.gitignore</span></td></tr>
+  </tbody>
+</table>
+
+<h2>3.2. Các hạng mục còn thiếu / Hướng phát triển tiếp theo</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 6%;">STT</th>
+      <th style="width: 30%;">Hạng mục</th>
+      <th style="width: 34%;">Trạng thái / Nguy cơ tồn tại</th>
+      <th style="width: 30%;">Vị trí Dự kiến Sửa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td>Bảo mật Socket.IO (JWT Handshake &amp; Room Authorization)</td><td>Tạm hoãn theo tiến độ; hiện <span class="code">join_order</span> chưa kiểm tra quyền sở hữu phòng.</td><td><span class="code">BE/DeliveryFood-BE/app.js</span> (dòng 31–76), 2 app FE</td></tr>
+    <tr><td class="center">2</td><td>Order State Machine (Chống quay lui trạng thái)</td><td>Chưa ràng buộc cấm chuyển ngược từ <span class="code">deliveried</span> về trạng thái trước.</td><td><span class="code">orderController.js</span></td></tr>
+    <tr><td class="center">3</td><td>Xóa/Che <span class="code">console.log</span> bản Release</td><td>Tránh lộ log qua <span class="code">adb logcat</span> khi build release.</td><td><span class="code">babel.config.js</span> (2 app FE)</td></tr>
+    <tr><td class="center">4</td><td>ProGuard / R8 Obfuscation</td><td>Làm rối mã native Android khi đóng gói APK release.</td><td><span class="code">android/app/build.gradle</span> (2 app FE)</td></tr>
+    <tr><td class="center">5</td><td>SSL Public Key Pinning (SPKI SHA-256)</td><td>Ghim hash chứng chỉ domain production để chống MitM qua Root CA giả.</td><td><span class="code">network_security_config.xml</span></td></tr>
+    <tr><td class="center">6</td><td>Phát hiện Root / Emulator / Frida</td><td>Chống can thiệp hook bộ nhớ RAM trên thiết bị đã root.</td><td>Tầng khởi động 2 app FE</td></tr>
+  </tbody>
+</table>
+
+<!-- CHƯƠNG 4 -->
+<h1>CHƯƠNG 4: KIỂM THỬ THỰC NGHIỆM &amp; KỊCH BẢN DEMO (POC)</h1>
+
+<h2>4.1. Kết quả kiểm chứng tự động Mã hóa AEAD (Mục 3.2)</h2>
+<p>Hệ thống đã được kiểm chứng độc lập thông qua kịch bản <span class="code">BE/DeliveryFood-BE/test_crypto_envelope.js</span> (và kiểm tra cú pháp <span class="code">node --check</span> trên toàn bộ các tệp Backend), đạt kết quả <b>3/3 ca kiểm thử thành công</b>:</p>
+<div class="code-block">=== KIỂM CHỨNG MÃ HÓA DỮ LIỆU CSDL (AEAD AES-256-GCM + DEK/KEK + AAD) ===
+[PASS] Ca 1: Mã hóa/giải mã đúng AAD &amp; Nonce 12 byte thành công.
+[PASS] Ca 2: Sai AAD (đổi orderId) bị AEAD từ chối xác thực.
+[PASS] Ca 3: Sửa 1 byte Auth Tag bị AEAD từ chối xác thực.
+=== TẤT CẢ CÁC CA KIỂM THỬ AEAD ĐỀU ĐẠT! ===</div>
+
+<h2>4.2. Danh sách Kịch bản Demo Tấn công - Phòng thủ (PoC Scenarios)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 6%;">STT</th>
+      <th style="width: 22%;">Kịch bản Demo</th>
+      <th style="width: 18%;">Công cụ</th>
+      <th style="width: 27%;">Hành vi Tấn công</th>
+      <th style="width: 27%;">Kết quả Phòng thủ Đạt được</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="center">1</td><td><b>Chống BOLA / IDOR</b></td><td>Postman</td><td>Dùng Token Khách A gọi <span class="code">GET /order/:id_B</span>.</td><td>Trả về <b>403 Forbidden</b>, chặn xem trộm PII.</td></tr>
+    <tr><td class="center">2</td><td><b>Chống sửa giá &amp; phí ship</b></td><td>Burp Suite</td><td>Bắt request <span class="code">POST /checkout</span> sửa <span class="code">shippingFee: 0</span>.</td><td>BE bỏ qua, tự tính giá từ DB và phí ship theo khoảng cách GPS.</td></tr>
+    <tr><td class="center">3</td><td><b>Chống Double Spending</b></td><td>Postman Runner</td><td>Gửi 10 request đặt hàng song song cùng <span class="code">X-Idempotency-Key</span>.</td><td>Chỉ tạo duy nhất <b>1 đơn hàng</b>; request song song nhận <span class="code">409 Conflict</span>.</td></tr>
+    <tr><td class="center">4</td><td><b>Chống Fake GPS Shipper</b></td><td>App Fake GPS</td><td>Bật giả lập vị trí trên máy Android Shipper.</td><td>App phát hiện <span class="code">loc.mocked</span>, hiện cảnh báo đỏ và khóa gửi tọa độ.</td></tr>
+    <tr><td class="center">5</td><td><b>Chống chụp màn hình</b></td><td>Phím cứng Android</td><td>Chụp màn hình tại Checkout / Tracking đơn.</td><td>Android chặn chụp (<span class="code">FLAG_SECURE</span>), ảnh ra màu đen.</td></tr>
+    <tr><td class="center">6</td><td><b>Kiểm chứng Mã hóa DB</b></td><td>MongoDB Compass</td><td>Xem trực tiếp bảng <span class="code">orders</span> trong CSDL.</td><td>Chỉ thấy <span class="code">[ENCRYPTED_AEAD_V1]</span> và <span class="code">pii_envelope</span>.</td></tr>
+    <tr><td class="center">7</td><td><b>Chống NoSQL Injection</b></td><td>Postman</td><td>Gửi <span class="code">{"password":{"$ne":null}}</span> vào <span class="code">/auth/login</span>.</td><td>Middleware <span class="code">sanitizeNoSql</span> xóa bỏ toán tử <span class="code">$ne</span>.</td></tr>
+    <tr><td class="center">8</td><td><b>Chống Brute-force</b></td><td>Script lặp</td><td>Gửi liên tiếp 6 lần đăng nhập sai mật khẩu.</td><td>Lần thứ 6 trả về <b>429 Too Many Requests</b>, khóa 15 phút.</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

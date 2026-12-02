@@ -1,0 +1,307 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns:v="urn:schemas-microsoft-com:vml"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo Thảo luận Chương 3.3 &amp; 3.4 - DeliveryFood</title>
+<style>
+  @page {
+    size: A4;
+    margin: 2.2cm 2.0cm 2.2cm 2.8cm;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 13pt;
+    line-height: 1.5;
+    color: #111827;
+  }
+  .header-banner {
+    text-align: center;
+    border-bottom: 2pt solid #1e3a8a;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .org {
+    font-size: 13pt;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  .doc-title {
+    font-size: 17pt;
+    font-weight: bold;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    margin: 10px 0 6px 0;
+  }
+  .doc-sub {
+    font-size: 12.5pt;
+    font-style: italic;
+    color: #374151;
+  }
+  h1 {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #1e3a8a;
+    text-transform: uppercase;
+    border-bottom: 1pt solid #93c5fd;
+    padding-bottom: 3px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 13.5pt;
+    font-weight: bold;
+    color: #1e40af;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  p {
+    margin: 6px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 5px 0 10px 24px;
+  }
+  li {
+    margin-bottom: 4px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 11pt;
+  }
+  th, td {
+    border: 1px solid #374151;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    font-weight: bold;
+    text-align: center;
+  }
+  .center { text-align: center; }
+  .code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 10pt;
+    background-color: #f3f4f6;
+    padding: 1px 4px;
+    border: 1px solid #e5e7eb;
+  }
+  .discuss-box {
+    background-color: #fefce8;
+    border-left: 4px solid #ca8a04;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .ok-box {
+    background-color: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header-banner">
+  <div class="org">HỌC VIỆN KỸ THUẬT MẬT MÃ — KHOA CÔNG NGHỆ THÔNG TIN</div>
+  <div style="font-size: 12pt;">Học phần: An toàn và Bảo mật trong Phát triển Ứng dụng Di động · GVHD: ThS. Thái Thị Thanh Vân</div>
+  <div class="doc-title">BÁO CÁO ĐỐI CHIẾU &amp; THẢO LUẬN MỤC 3.3 – 3.4<br>XÁC THỰC, QUẢN LÝ PHIÊN VÀ KIỂM SOÁT TRUY CẬP</div>
+  <div class="doc-sub">Áp dụng trên hệ thống Đặt và Giao Đồ ăn Trực tuyến DeliveryFood (frontend, fontend_admin, BE/DeliveryFood-BE)</div>
+</div>
+
+<p><b>Mục đích tài liệu:</b> Đối chiếu trực tiếp kiến trúc hiện tại của đồ án <b>DeliveryFood</b> với các yêu cầu chuẩn mực trong tài liệu bài giảng <b>Chương 3 (Mục 3.3: Xác thực người dùng &amp; quản lý phiên; Mục 3.4: Kiểm soát truy cập)</b>, làm cơ sở trao đổi với Giảng viên hướng dẫn về những điểm đã đạt, những điểm còn khoảng trống/đánh đổi kỹ thuật và phương án hoàn thiện.</p>
+
+<!-- ==================== PHẦN 1 ==================== -->
+<h1>1. ĐỐI CHIẾU MỤC 3.3: XÁC THỰC NGƯỜI DÙNG VÀ QUẢN LÝ PHIÊN</h1>
+
+<h2>1.1. Bảng so sánh chi tiết Lý thuyết Mục 3.3 và Hiện trạng DeliveryFood</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Nội dung Mục 3.3 (Slide)</th>
+      <th style="width: 26%;">Yêu cầu Chuẩn (NIST / RFC / OWASP)</th>
+      <th style="width: 28%;">Hiện trạng trong DeliveryFood</th>
+      <th style="width: 24%;">Đánh giá &amp; Khoảng trống</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>3.3.1. Chứng minh danh tính &amp; Khôi phục tài khoản</b><br>(Slide 7–17)</td>
+      <td>
+        • Đa yếu tố (Tri thức + Sở hữu/Sinh trắc).<br>
+        • Băm mật khẩu kèm salt &amp; cost.<br>
+        • Giới hạn thử sai đăng nhập.<br>
+        • Quy trình khôi phục &amp; xác thực bổ sung.
+      </td>
+      <td>
+        • Đã dùng <b>Bcrypt</b> (cost 10) tại <span class="code">authController.js</span>.<br>
+        • Đã có <span class="code">loginRateLimiter</span> (5 lần/15p/IP → HTTP 429).<br>
+        • Đang dùng 1 yếu tố (Email + Password).
+      </td>
+      <td>
+        <b>Đạt cơ bản.</b><br>
+        <i>Còn thiếu:</i> Luồng Quên mật khẩu/Khôi phục tài khoản, MFA (TOTP) và <span class="code">BiometricPrompt</span> mở kho cục bộ trên Android.
+      </td>
+    </tr>
+    <tr>
+      <td><b>3.3.2. OAuth 2.0 / OIDC &amp; Xác minh Token</b><br>(Slide 18–31)</td>
+      <td>
+        • Public client dùng Auth Code + PKCE (<span class="code">state</span>, <span class="code">nonce</span>, <span class="code">code_verifier</span>).<br>
+        • Kiểm tra <span class="code">iss</span>, <span class="code">aud</span>, <span class="code">exp</span>, từ chối <span class="code">alg: none</span>.
+      </td>
+      <td>
+        • App tự quản lý xác thực trực tiếp (First-party JWT: <span class="code">access_token</span> 15p, <span class="code">refresh_token</span> 30d).<br>
+        • <span class="code">middlewareController.js</span> xác minh chữ ký &amp; <span class="code">exp</span> bằng <span class="code">JWT_ACCESS_KEY</span>.
+      </td>
+      <td>
+        <b>Khác mô hình IdP ngoài.</b><br>
+        <i>Cần siết:</i> Bổ sung <span class="code">iss</span>, <span class="code">aud</span> và khóa chặt <span class="code">algorithms: ["HS256"]</span> khi gọi <span class="code">jwt.verify</span> để chống tấn công <span class="code">alg: none</span>.
+      </td>
+    </tr>
+    <tr>
+      <td><b>3.3.3. Duy trì phiên, Làm mới &amp; Đăng xuất</b><br>(Slide 32–43)</td>
+      <td>
+        • Điều phối làm mới đồng thời.<br>
+        • <b>Refresh Token Rotation</b> (R1 → R2, phát hiện dùng lại R1 thì thu hồi chuỗi).<br>
+        • Giới hạn không hoạt động &amp; toàn phiên.<br>
+        • Thu hồi token khi đăng xuất.
+      </td>
+      <td>
+        • Đã lưu Token vào <b>Android Keystore</b> (<span class="code">react-native-keychain</span>) ở cả 2 app.<br>
+        • Đã có <span class="code">authFetch</span> tự động Silent Refresh khi <span class="code">401</span>.<br>
+        • Đã có <span class="code">tokenVersion</span> tăng khi <span class="code">/auth/logout</span> để chặn <span class="code">/auth/refresh</span> cũ (403).
+      </td>
+      <td>
+        <b>Đạt tốt, có 2 điểm đánh đổi cần thảo luận:</b><br>
+        1. Chưa làm <i>Refresh Token Rotation</i> (đang dùng lại cùng <span class="code">refresh_token</span> trong 30d).<br>
+        2. <span class="code">access_token</span> đã cấp vẫn hợp lệ tối đa 15p sau logout nếu chưa hết <span class="code">exp</span> (đúng giả định Slide 38–39).
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>1.2. Phân tích các điểm kỹ thuật cần trao đổi ở Mục 3.3</h2>
+<ul>
+  <li><b>Về mô hình First-party JWT vs OAuth2 + PKCE (Slide 18–22):</b> Do DeliveryFood tự vận hành tài khoản nội bộ (không đăng nhập qua Google/Facebook IdP bên thứ ba), hệ thống sử dụng luồng đăng nhập trực tiếp qua HTTPS và cấp JWT kép. Tuy nhiên, nếu mở rộng tính năng <i>"Đăng nhập bằng Google"</i> sau này, app Android bắt buộc phải áp dụng chuẩn <b>Authorization Code + PKCE (S256)</b> qua trình duyệt hệ thống thay vì WebView nhúng.</li>
+  <li><b>Về hiệu lực Access Token sau khi Đăng xuất (Slide 37–43):</b> Hiện tại khi bấm Đăng xuất, cả 2 app xóa sạch Keystore/AsyncStorage và gọi <span class="code">GET /auth/logout</span> để tăng <span class="code">tokenVersion</span> (vô hiệu hóa <span class="code">refresh_token</span> ngay lập tức). Vì <span class="code">middlewareController.js</span> xác minh JWT cục bộ (stateless) để đảm bảo tốc độ API, một <span class="code">access_token</span> bị đánh cắp trước khi logout vẫn có thể dùng trong tối đa 15 phút còn lại — hoàn toàn trùng khớp với mô hình phân tích tại Slide 38–43.</li>
+</ul>
+
+<!-- ==================== PHẦN 2 ==================== -->
+<div class="page-break"></div>
+<h1>2. ĐỐI CHIẾU MỤC 3.4: KIỂM SOÁT TRUY CẬP (AUTHORIZATION)</h1>
+
+<h2>2.1. Bảng so sánh chi tiết Lý thuyết Mục 3.4 và Hiện trạng DeliveryFood</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 22%;">Nội dung Mục 3.4 (Slide)</th>
+      <th style="width: 26%;">Yêu cầu Chuẩn (OWASP / NIST)</th>
+      <th style="width: 28%;">Hiện trạng trong DeliveryFood</th>
+      <th style="width: 24%;">Đánh giá &amp; Khoảng trống</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Kiểm soát trên Android</b><br>(Slide 45–49)</td>
+      <td>
+        • Xin quyền Runtime Permissions đúng lúc.<br>
+        • Đặt <span class="code">android:exported="false"</span> cho Activity/Service nội bộ.
+      </td>
+      <td>
+        • Xin quyền <span class="code">ACCESS_FINE_LOCATION</span> khi dùng bản đồ.<br>
+        • Chỉ <span class="code">MainActivity</span> mở launcher (<span class="code">exported="true"</span>).<br>
+        • Đã đặt <span class="code">allowBackup="false"</span> và chặn Cleartext HTTP.
+      </td>
+      <td><b>Đạt.</b> Cần rà soát định kỳ các component sinh tự động từ thư viện bên thứ 3 trong bản APK build.</td>
+    </tr>
+    <tr>
+      <td><b>Mô hình RBAC + ABAC</b><br>(Slide 50–56)</td>
+      <td>
+        • Kết hợp vai trò (RBAC) với thuộc tính đối tượng &amp; trạng thái (ABAC).<br>
+        • Từ chối mặc định (Fail-closed).
+      </td>
+      <td>
+        • <b>RBAC:</b> 3 vai trò <span class="code">user</span>, <span class="code">shipper</span>, <span class="code">admin</span>.<br>
+        • <b>ABAC:</b> Kiểm tra <span class="code">order.user_id</span> / <span class="code">order.shipper_id</span> và điều kiện trạng thái (<span class="code">assigned</span>, <span class="code">delivering</span>...) trước khi chấp nhận/hoàn tất đơn.
+      </td>
+      <td>
+        <b>Đạt phần lớn.</b><br>
+        <i>Cần siết:</i> Chuẩn hóa State Machine chuyển trạng thái đơn hàng chặt chẽ ở mọi endpoint Admin/Shipper.
+      </td>
+    </tr>
+    <tr>
+      <td><b>Kiểm soát ở 3 cấp: Chức năng – Đối tượng – Thuộc tính</b><br>(Slide 62–73)</td>
+      <td>
+        • <b>API5 (Chức năng):</b> Đúng role mới được gọi endpoint.<br>
+        • <b>API1 (Đối tượng - BOLA):</b> Đúng chủ sở hữu bản ghi.<br>
+        • <b>API3 (Thuộc tính - BOPLA):</b> Chỉ trả/nhận các trường được phép; từ chối (403) nếu gửi trường cấm.
+      </td>
+      <td>
+        • <b>Cấp 1 (Chức năng):</b> Đã chặn chặt (<span class="code">verifyAdminAuth</span>, <span class="code">verifyShipperAuth</span>).<br>
+        • <b>Cấp 2 (Đối tượng):</b> Đã triển khai <span class="code">verifyOrderOwnership</span> &amp; <span class="code">verifyUserOwnership</span> (403).<br>
+        • <b>Cấp 3 (Thuộc tính):</b> <span class="code">checkOut</span> đã chặn <span class="code">shippingFee</span>; nhưng <span class="code">updateUserData</span> đang dùng <span class="code">{ ...req.body }</span>!
+      </td>
+      <td>
+        <b>Phát hiện 1 lỗ hổng Cấp 3 (API3 - Mass Assignment):</b><br>
+        Tại <span class="code">authController.js → updateUserData</span>, nếu user gửi kèm <span class="code">role: "admin"</span> trong body khi sửa hồ sơ, hệ thống chưa chặn/lọc!
+      </td>
+    </tr>
+    <tr>
+      <td><b>Xử lý thay đổi quyền giữa phiên</b><br>(Slide 74–80)</td>
+      <td>
+        • Khi thu hồi quyền ở DB giữa phiên (trong khi JWT còn hạn), API phải đọc <b>quyền hiện hành</b> từ nguồn chính sách chứ không chỉ tin claim cũ trong JWT.
+      </td>
+      <td>
+        • Hiện <span class="code">verifyAdminAuth</span> / <span class="code">verifyShipperAuth</span> đọc <span class="code">user.role</span> trực tiếp từ payload JWT (giống trường hợp cảnh báo ở Slide 76).
+      </td>
+      <td>
+        <b>Cần nâng cấp:</b> Nếu Admin hạ quyền Shipper giữa phiên, token cũ vẫn còn hiệu lực tối đa 15p trừ khi middleware kiểm tra lại <span class="code">role</span> &amp; <span class="code">tokenVersion</span> từ DB/Cache.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2.2. Các phát hiện quan trọng khi soi trực tiếp vào mã nguồn DeliveryFood</h2>
+<div class="ok-box">
+  <b>Điểm đã làm tốt:</b> Đã khắc phục triệt để lỗ hổng <b>Cấp 1 (BFLA)</b> và <b>Cấp 2 (BOLA/IDOR)</b> tại <span class="code">middlewareController.js</span>, <span class="code">routes/order.js</span>, <span class="code">routes/auth.js</span>; đồng thời đồng bộ cả 2 app mobile gửi đúng header xác thực và xử lý <span class="code">403 Forbidden</span>.
+</div>
+
+<div class="discuss-box">
+  <b>2 điểm yếu phát hiện được từ Slide 62–80 cần xử lý ngay:</b>
+  <ol>
+    <li><b>Lỗ hổng Phân quyền Cấp Thuộc tính (Mass Assignment / API3 - Slide 62–73):</b> Trong <span class="code">BE/DeliveryFood-BE/controllers/authController.js</span> (hàm <span class="code">updateUserData</span>), câu lệnh <span class="code">const updatePayload = { ...req.body };</span> cho phép người dùng gửi thêm các trường nhạy cảm như <span class="code">role: "admin"</span> hoặc <span class="code">tokenVersion</span> để leo thang đặc quyền. Theo đúng quy tắc Slide 53 &amp; 66, API phải <b>từ chối toàn bộ yêu cầu (HTTP 403)</b> nếu phát hiện trường ngoài danh sách cho phép (<span class="code">name</span>, <span class="code">phone</span>, <span class="code">address</span>, <span class="code">image_url</span>, <span class="code">latitude</span>, <span class="code">longitude</span>).</li>
+    <li><b>Chưa kiểm tra quyền hiện hành khi quyền thay đổi giữa phiên (Slide 74–80):</b> Các endpoint đặc quyền (<span class="code">verifyAdminAuth</span>, <span class="code">verifyShipperAuth</span>) hiện chỉ kiểm tra <span class="code">user.role</span> ghi trong JWT. Nếu tài khoản bị thu hồi quyền hoặc bị khóa giữa phiên, token còn hạn (15p) vẫn gọi được API cho đến khi hết hạn.</li>
+  </ol>
+</div>
+
+<!-- ==================== PHẦN 3 ==================== -->
+<h1>3. NỘI DUNG ĐỀ XUẤT THẢO LUẬN VỚI GIẢNG VIÊN</h1>
+<p>Dưới đây là <b>5 câu hỏi / chủ đề trọng tâm</b> để nhóm trao đổi và xin ý kiến thống nhất từ Giảng viên hướng dẫn (ThS. Thái Thị Thanh Vân) nhằm chốt phạm vi hoàn thiện đồ án:</p>
+
+<ol>
+  <li><b>Vấn đề 1 — Xử lý Mass Assignment (Kiểm tra quyền Cấp Thuộc tính - Slide 66):</b>
+    <br>Ở API sửa hồ sơ (<span class="code">PATCH /auth/update/:id</span>), nếu người dùng gửi thêm trường bị cấm (như <span class="code">role</span>, <span class="code">isAdmin</span>, <span class="code">tokenVersion</span>), nên thiết kế theo hướng <b>trả về lỗi <span class="code">403 Forbidden</span> và giữ nguyên toàn bộ bản ghi</b> (đúng theo quy ước Slide 66 &amp; 73) hay tự động lọc bỏ trường thừa rồi cập nhật các trường hợp lệ?</li>
+
+  <li><b>Vấn đề 2 — Đánh đổi giữa Stateless JWT và Kiểm tra quyền hiện hành giữa phiên (Slide 38 &amp; 76):</b>
+    <br>Hiện tại DeliveryFood kiểm tra <span class="code">access_token</span> cục bộ (15 phút) và chỉ đối soát <span class="code">tokenVersion</span> trong DB khi làm mới token hoặc đăng xuất. Để xử lý tình huống <b>thu hồi quyền giữa phiên</b> (Slide 74–78), nhóm nên truy vấn lại <span class="code">User.role</span> &amp; <span class="code">tokenVersion</span> trong MongoDB ở riêng các route đặc quyền (Admin/Shipper), hay áp dụng cho toàn bộ mọi API?</li>
+
+  <li><b>Vấn đề 3 — Refresh Token Rotation cho Mobile Public Client (Slide 35):</b>
+    <br>Hệ thống có cần nâng cấp endpoint <span class="code">POST /auth/refresh</span> sang cơ chế <b>luân chuyển Refresh Token (cấp R2 mới và thu hồi R1 cũ)</b> kèm phát hiện tái sử dụng R1 hay chỉ cần giữ cơ chế <span class="code">tokenVersion</span> hiện tại là đủ cho phạm vi đồ án?</li>
+
+  <li><b>Vấn đề 4 — Mở rộng xác thực đa yếu tố / Sinh trắc học trên Android (Slide 9–10):</b>
+    <br>Với đặc thù app giao đồ ăn, nhóm có cần bổ sung <b><span class="code">BiometricPrompt</span></b> (xác thực vân tay cục bộ khi mở khóa phiên từ Android Keystore hoặc trước khi bấm Thanh toán) để minh họa phân biệt giữa <i>xác thực cục bộ trên thiết bị</i> và <i>xác thực danh tính tại máy chủ</i> hay không?</li>
+
+  <li><b>Vấn đề 5 — Hoàn thiện Bộ ca kiểm thử (Test Cases) theo chuẩn Mục 3.4 (Slide 69–80):</b>
+    <br>Nhóm dự kiến bổ sung các ca kiểm thử đối chứng cho Mục 3.3 – 3.4 gồm: (a) Đọc đơn hàng không token (401) vs sai chủ sở hữu (403); (b) Sửa hồ sơ kèm trường <span class="code">role: "admin"</span> (403, đối chiếu DB trước &amp; sau); (c) Thu hồi quyền giữa phiên trong khi Access Token vẫn còn hạn. Cách thiết kế các ca kiểm thử như vậy đã đáp ứng đủ tiêu chí chấm điểm của học phần chưa?</li>
+</ol>
+
+</body>
+</html>

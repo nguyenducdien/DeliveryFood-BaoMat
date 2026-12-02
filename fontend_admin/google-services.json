@@ -1,0 +1,67 @@
+{
+  "project_info": {
+    "project_number": "331072835031",
+    "project_id": "food-app-ec08f",
+    "storage_bucket": "food-app-ec08f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:331072835031:android:6da836b3632e01125b8f92",
+        "android_client_info": {
+          "package_name": "com.deliveryfood.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxCh5fKgn4cud24zdlq_TNC_MkHpr3Uhw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:331072835031:android:9d38e1220dac08ef5b8f92",
+        "android_client_info": {
+          "package_name": "com.example.testfcm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxCh5fKgn4cud24zdlq_TNC_MkHpr3Uhw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:331072835031:android:f702099ab1e237c45b8f92",
+        "android_client_info": {
+          "package_name": "com.foodapp.adminapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxCh5fKgn4cud24zdlq_TNC_MkHpr3Uhw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
